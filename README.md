@@ -235,6 +235,8 @@ Packet Tracer مش بيدعم QoS بشكل كامل (أوامر `class-map / pol
 README.md                          ← الفكرة + التصميم + خطوات التنفيذ
 docs/01-addressing-and-services.md ← جداول العناوين + DHCP pools + DNS + Mail + السيرفرات
 docs/02-scenarios-and-testing.md   ← السيناريوهات السبعة بالخطوات والنتيجة المتوقعة
+docs/03-report-structure.md        ← هيكل التقرير + هيكل العرض (مين يكتب ومين يتكلم)
+docs/04-team-plan.md               ← تقسيم الشغل على الـ 10 (3 فرق: 5 + 3 + 2) + الجدول الزمني
 configs/*.txt                      ← أوامر CLI جاهزة لكل جهاز
 tools/generate_configs.py          ← سكربت بيطلع الـ configs (عدّل فيه وشغّله)
 ```
