@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Smart City Resilient Network — Team Plan</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #e3e7ee; --bg: #f6f8fb;
+    --a: #1f6feb; --a-soft: #e8f0fe;
+    --b: #0f9d73; --b-soft: #e4f6ef;
+    --c: #c2541a; --c-soft: #fcefe6;
+    --navy: #13233f;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Noto Sans Arabic", "DejaVu Sans", sans-serif; color: var(--ink);
+         font-size: 10.3pt; line-height: 1.6; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3 { font-family: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif; margin: 0; }
+  .en { direction: ltr; unicode-bidi: isolate; font-family: "DejaVu Sans", sans-serif; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: var(--bg);
+         border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; direction: ltr; unicode-bidi: isolate; }
+
+  /* cover header */
+  .hero { background: var(--navy); color: #fff; border-radius: 14px; padding: 20px 24px 18px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; left: -40px; top: -40px; width: 200px; height: 200px;
+                 border-radius: 50%; border: 28px solid rgba(255,255,255,.06); }
+  .hero .course { font-size: 9pt; letter-spacing: .5px; opacity: .75; }
+  .hero h1 { font-size: 21pt; line-height: 1.35; margin: 4px 0 2px; }
+  .hero .sub { font-size: 11pt; opacity: .9; }
+  .hero .title-en { font-size: 10pt; opacity: .7; margin-top: 2px; }
+
+  /* summary */
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 6px; }
+  .sum { border-radius: 12px; padding: 12px 14px; border: 1px solid var(--line); background: #fff; }
+  .sum .num { font-family: "Noto Kufi Arabic"; font-size: 22pt; font-weight: 700; line-height: 1; }
+  .sum .name { font-family: "Noto Kufi Arabic"; font-weight: 700; font-size: 11pt; margin-top: 6px; }
+  .sum .desc { color: var(--muted); font-size: 9pt; line-height: 1.5; margin-top: 3px; }
+  .sum.a { border-top: 5px solid var(--a); } .sum.a .num { color: var(--a); }
+  .sum.b { border-top: 5px solid var(--b); } .sum.b .num { color: var(--b); }
+  .sum.c { border-top: 5px solid var(--c); } .sum.c .num { color: var(--c); }
+  .note { font-size: 8.8pt; color: var(--muted); background: var(--bg); border-radius: 8px; padding: 7px 11px; margin: 8px 0 0; }
+
+  /* team sections */
+  .team { margin-top: 16px; break-inside: avoid-page; }
+  .team-head { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 10px 10px 0 0; color: #fff; }
+  .team-head .badge { background: rgba(255,255,255,.22); border-radius: 999px; padding: 1px 10px; font-size: 9pt; }
+  .team-head h2 { font-size: 13pt; }
+  .team-head .en { margin-inline-start: auto; font-size: 9pt; opacity: .85; }
+  .team.a .team-head { background: var(--a); } .team.b .team-head { background: var(--b); } .team.c .team-head { background: var(--c); }
+  .team-body { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; padding: 10px 12px 12px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
+  th { text-align: right; font-family: "Noto Kufi Arabic"; font-weight: 700; font-size: 8.8pt; color: var(--muted);
+       border-bottom: 2px solid var(--line); padding: 5px 6px; }
+  td { border-bottom: 1px solid var(--line); padding: 7px 6px; vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tr { break-inside: avoid; }
+  .role { font-family: "Noto Kufi Arabic"; font-weight: 700; white-space: nowrap; }
+  .code { display: inline-block; min-width: 30px; text-align: center; border-radius: 6px; padding: 0 6px; font-weight: 700;
+          font-family: "DejaVu Sans"; font-size: 8.6pt; margin-inline-end: 4px; }
+  .a .code { background: var(--a-soft); color: var(--a); } .b .code { background: var(--b-soft); color: var(--b); } .c .code { background: var(--c-soft); color: var(--c); }
+  .name-line { display: block; margin-top: 6px; border-bottom: 1px dashed #b9c0cc; height: 16px; width: 92%; }
+  .lead { display: block; font-size: 8pt; color: var(--muted); font-weight: 400; }
+  .chips code { margin: 1px 0 1px 2px; display: inline-block; }
+  .sec { font-size: 8.6pt; color: var(--muted); }
+
+  .deliv { margin-top: 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; font-size: 9pt; }
+  .deliv-title { font-family: "Noto Kufi Arabic"; font-weight: 700; font-size: 9.3pt; margin-top: 8px; }
+  .deliv div::before { content: "☐"; margin-inline-end: 6px; color: var(--muted); }
+
+  /* timeline */
+  h2.section { font-size: 14pt; color: var(--navy); margin: 20px 0 8px; display: flex; align-items: center; gap: 8px; }
+  h2.section::before { content: ""; width: 6px; height: 20px; border-radius: 3px; background: var(--navy); }
+  .timeline th { background: var(--bg); }
+  .timeline td:first-child { font-family: "Noto Kufi Arabic"; font-weight: 700; text-align: center; width: 62px; color: var(--navy); }
+  .timeline th.a { color: var(--a); } .timeline th.b { color: var(--b); } .timeline th.c { color: var(--c); }
+  .timeline td { font-size: 8.9pt; }
+  .milestone { display: inline-block; background: var(--navy); color: #fff; border-radius: 4px; padding: 0 6px; font-size: 8pt; margin-bottom: 2px; }
+
+  /* rules */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rule { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; display: flex; gap: 10px; break-inside: avoid; }
+  .rule .n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff;
+             font-weight: 700; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+  .rule p { margin: 0; font-size: 9pt; line-height: 1.55; }
+  .rule b { font-family: "Noto Kufi Arabic"; }
+
+  /* flow */
+  .flow { display: flex; align-items: stretch; gap: 6px; margin-top: 6px; }
+  .step { flex: 1; border-radius: 10px; padding: 9px 8px; text-align: center; font-size: 8.8pt; line-height: 1.45; }
+  .step b { display: block; font-family: "Noto Kufi Arabic"; font-size: 9.6pt; }
+  .step.a { background: var(--a-soft); color: #0d3f8f; } .step.b { background: var(--b-soft); color: #0a5e45; } .step.c { background: var(--c-soft); color: #7c3510; }
+  .arrow { display: flex; align-items: center; color: var(--muted); font-size: 14pt; }
+
+  .page-break { break-before: page; }
+  footer { margin-top: 18px; text-align: center; color: var(--muted); font-size: 8pt; border-top: 1px solid var(--line); padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="course en">CCS311 — Computer Network · Cisco Packet Tracer Project</div>
+  <h1>خطة الفريق وتقسيم الشغل</h1>
+  <div class="sub">مشروع شبكة المدينة الذكية المرنة · 10 أعضاء · 3 فرق</div>
+  <div class="title-en en">Smart City Resilient Network — Team Plan</div>
+</div>
+
+<div class="summary">
+  <div class="sum a"><div class="num">5</div><div class="name">فريق A: بناء الشبكة</div>
+    <div class="desc">الأجهزة والتوصيل والراوترات والسويتشات و OSPF و NAT والمسارات الاحتياطية</div></div>
+  <div class="sum b"><div class="num">3</div><div class="name">فريق B: الخدمات والأمان</div>
+    <div class="desc">السيرفرات والـ Wireless والأمان والـ Network Guardian وتنفيذ السيناريوهات</div></div>
+  <div class="sum c"><div class="num">2</div><div class="name">فريق C: التوثيق والعرض</div>
+    <div class="desc">التقرير والرسومات والـ Slides وفيديو الديمو</div></div>
+</div>
+<div class="note">اكتبوا الأسماء في الخطوط الفاضية. لو المجموعات عندكم شغلها مختلف، بدّلوا أسماء الفرق بس والمهام زي ما هي. أرقام الأقسام (زي 4.7) هي أقسام التقرير اللي كل واحد هيكتبها.</div>
+
+<!-- TEAM A -->
+<section class="team a">
+  <div class="team-head"><span class="badge">5 أعضاء</span><h2>فريق A: بناء الشبكة</h2><span class="en">Network Infrastructure</span></div>
+  <div class="team-body">
+    <table>
+      <thead><tr><th style="width:24%">العضو</th><th>المسؤولية</th><th style="width:22%">ملفات الكونفيج</th><th style="width:15%">في التقرير</th></tr></thead>
+      <tbody>
+        <tr><td class="role"><span class="code">A1</span>قائد الفريق<span class="lead">والمسؤول عن تجميع الملف</span><span class="name-line"></span></td>
+          <td>CORE1 و CORE2 و R-EDGE و R-ISP وشبكة الإنترنت و NAT. <b>ماسك ملف الـ <span class="en">.pkt</span> الرئيسي</b> وبيجمع شغل الكل.</td>
+          <td class="chips"><code>CORE1</code> <code>CORE2</code> <code>R-EDGE</code> <code>R-ISP</code></td>
+          <td class="sec en">4.1, 4.3, 4.7, 5.2, 6.2, 7.1, App. A</td></tr>
+        <tr><td class="role"><span class="code">A2</span>الـ Data Center والإدارة<span class="name-line"></span></td>
+          <td>راوترات وسويتشات الـ Data Center ومبنى الإدارة، وتوصيل السيرفرات والـ PCs (التوصيل بس، وكونفيج السيرفرات على B1).</td>
+          <td class="chips"><code>R-DC</code> <code>SW-DC</code> <code>R-GOV</code> <code>SW-GOV</code></td>
+          <td class="sec en">5.3 + 4.5</td></tr>
+        <tr><td class="role"><span class="code">A3</span>الطوارئ والـ Mesh<span class="name-line"></span></td>
+          <td>شبكة الطوارئ، وحلقة الـ Emergency Mesh: تركيب HWIC-2T في 4 راوترات، والـ 4 وصلات Serial، والـ clock rate.</td>
+          <td class="chips"><code>R-EMS</code> <code>SW-EMS</code> + الـ Serial</td>
+          <td class="sec en">4.8, 5.4, 6.4, 6.7</td></tr>
+        <tr><td class="role"><span class="code">A4</span>حي الشمال<span class="name-line"></span></td>
+          <td>الحي كله: الراوتر والسويتش ومستشفى 1 والـ PCs والكاميرا وإشارة المرور وتوصيل الـ APs.</td>
+          <td class="chips"><code>R-NORTH</code> <code>SW-NORTH</code></td>
+          <td class="sec en">5.5 (North)</td></tr>
+        <tr><td class="role"><span class="code">A5</span>حي الجنوب وحي الشرق<span class="name-line"></span></td>
+          <td>نفس شغل حي الشمال بأرقام تانية، لمستشفى 2 ومستشفى 3.</td>
+          <td class="chips"><code>R-SOUTH</code> <code>SW-SOUTH</code> <code>R-EAST</code> <code>SW-EAST</code></td>
+          <td class="sec en">5.5 (South, East)</td></tr>
+      </tbody>
+    </table>
+    <div class="deliv-title">التسليمات</div>
+    <div class="deliv">
+      <div>كل الأجهزة في مكانها ومتسمية ومتلونة حسب المنطقة</div>
+      <div>كل التوصيلات حسب الجدول وكل اللمبات خضرا</div>
+      <div>الكونفيج متلصق ومتحفوظ بـ <code>write memory</code></div>
+      <div><code>show ip ospf neighbor</code> صح على كل راوتر</div>
+      <div>Screenshots: الـ Logical view والـ Physical view</div>
+      <div>Screenshot لـ <code>show ip route</code> لكل راوتر</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM B -->
+<section class="team b">
+  <div class="team-head"><span class="badge">3 أعضاء</span><h2>فريق B: الخدمات والأمان والاختبار</h2><span class="en">Services, Security &amp; Testing</span></div>
+  <div class="team-body">
+    <table>
+      <thead><tr><th style="width:24%">العضو</th><th>المسؤولية</th><th style="width:15%">السيناريوهات</th><th style="width:22%">في التقرير</th></tr></thead>
+      <tbody>
+        <tr><td class="role"><span class="code">B1</span>السيرفرات<span class="name-line"></span></td>
+          <td>الـ <span class="en">DHCP</span> (24 pool)، وسجلات الـ DNS، وصفحات الويب (البوابة والسجلات الطبية والإنترنت)، وسيرفر الإيميل وحسابات الإيميل على الـ PCs.</td>
+          <td>سيناريو 1</td><td class="sec en">4.10, 5.6, 6.3, App. B</td></tr>
+        <tr><td class="role"><span class="code">B2</span>الأمان والـ Guardian<span class="name-line"></span></td>
+          <td>يتأكد إن الـ ACLs الخمسة شغالة صح، ومعاها SSH و Port Security و Syslog و NTP و SNMP.</td>
+          <td>3 و 4 و 6</td><td class="sec en">3.4, 4.9, 4.12, 5.8, 6.5, 6.6, 6.8</td></tr>
+        <tr><td class="role"><span class="code">B3</span>الـ Wireless والاختبارات<span class="lead">مسؤول جدول الاختبارات</span><span class="name-line"></span></td>
+          <td>الـ APs والموبايلات ووحدات الإسعاف، وجدول الاختبارات كله، وتجميع الـ Screenshots. وسيناريو الـ IoT الإضافي لو فيه وقت.</td>
+          <td>سيناريو 7</td><td class="sec en">4.11, 5.7, 6.1, 6.9, 6.10, App. C</td></tr>
+      </tbody>
+    </table>
+    <div class="deliv-title">التسليمات</div>
+    <div class="deliv">
+      <div>كل الـ PCs واخدة IP صح من الـ DHCP</div>
+      <div>الويب والإيميل والـ DNS شغالين من كل منطقة</div>
+      <div>كل سيناريو متنفذ ومتصور قبل وبعد</div>
+      <div>جدول الاختبارات مليان Pass / Fail</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM C -->
+<section class="team c">
+  <div class="team-head"><span class="badge">عضوين</span><h2>فريق C: التوثيق والعرض</h2><span class="en">Documentation &amp; Presentation</span></div>
+  <div class="team-body">
+    <table>
+      <thead><tr><th style="width:24%">العضو</th><th>المسؤولية</th></tr></thead>
+      <tbody>
+        <tr><td class="role"><span class="code">C1</span>محرر التقرير<span class="name-line"></span></td>
+          <td>بيكتب الفصول 1 و3 و7 و8 والـ Abstract، وبيجمع أجزاء الكل في ملف واحد، وبيظبط التنسيق والفهرس، وملحق مساهمة كل عضو.</td></tr>
+        <tr><td class="role"><span class="code">C2</span>الرسومات والعرض<span class="name-line"></span></td>
+          <td>رسمة الـ Topology على draw.io، والفصل 2 (النظري) بمساعدة فريق B، والمراجع، والـ Slides، وتسجيل فيديو الديمو ومونتاجه.</td></tr>
+      </tbody>
+    </table>
+    <div class="deliv-title">التسليمات</div>
+    <div class="deliv">
+      <div>Template الـ Word يتبعت للكل من أول يوم</div>
+      <div>رسمة الـ Topology النهائية</div>
+      <div>التقرير مجمع ومتنسق</div>
+      <div>الـ Slides وفيديو الديمو</div>
+    </div>
+  </div>
+</section>
+
+<div class="page-break"></div>
+
+<h2 class="section">الجدول الزمني المقترح (4 أسابيع)</h2>
+<table class="timeline">
+  <thead><tr><th style="text-align:center">الأسبوع</th><th class="a">فريق A</th><th class="b">فريق B</th><th class="c">فريق C</th></tr></thead>
+  <tbody>
+    <tr><td>1</td>
+      <td>كل واحد يبني منطقته في <b>ملف تجريبي لوحده</b> ويتأكد إن الكونفيج بيتلصق من غير أخطاء</td>
+      <td>B1 يجهز السيرفرات في ملف تجريبي، و B2 يجرب الـ ACL و SSH و Port Security، و B3 يجرب الـ Wireless والتغطية</td>
+      <td>Template التقرير، والفصلين 1 و2، وأول نسخة من رسمة الـ Topology</td></tr>
+    <tr><td>2</td>
+      <td><span class="milestone">جلسة التجميع</span><br>الكل مع بعض: A1 يبني الملف الرئيسي ويلصق الكونفيج منطقة منطقة، وبعدين السيناريو 0</td>
+      <td>B1 يظبط السيرفرات في الملف الرئيسي، و B3 يضيف الـ Wireless</td>
+      <td>الفصل 3، وبداية الفصل 4 من الجداول الجاهزة</td></tr>
+    <tr><td>3</td>
+      <td>يصلحوا أي مشكلة، وينفذوا السيناريو 2 و5، ويكتبوا أجزاءهم في الفصلين 4 و5</td>
+      <td>تنفيذ وتصوير كل السيناريوهات، وكتابة أجزاءهم في الفصول 4 و5 و6</td>
+      <td>استلام الأجزاء، والفصلين 6 و7، والـ Slides</td></tr>
+    <tr><td>4</td>
+      <td>مراجعة نهائية للملف</td>
+      <td>مراجعة نتايج الاختبارات</td>
+      <td><span class="milestone">بروفة العرض بالعشرة</span><br>التجميع النهائي للتقرير وفيديو الديمو</td></tr>
+  </tbody>
+</table>
+<div class="note">عدّلوا الأسابيع على حسب ميعاد التسليم. المهم الترتيب: تجربة كل واحد لوحده، وبعدها التجميع، وبعدها السيناريوهات، وفي الآخر التقرير.</div>
+
+<h2 class="section">مين بيعتمد على مين</h2>
+<div class="flow">
+  <div class="step a"><b>فريق A</b>الشبكة شغالة و OSPF مستقر</div>
+  <div class="arrow">←</div>
+  <div class="step b"><b>B1</b>السيرفرات و DHCP و DNS</div>
+  <div class="arrow">←</div>
+  <div class="step b"><b>B2 و B3</b>الأمان والـ Wireless والسيناريوهات</div>
+  <div class="arrow">←</div>
+  <div class="step c"><b>فريق C</b>الفصل 6 والديمو والعرض</div>
+</div>
+<div class="note">عشان فريق B ميستناش فريق A، كل الفرق بتشتغل بالتوازي في ملفات تجريبية في الأسبوع الأول.</div>
+
+<h2 class="section">قواعد الشغل عشان الملف ميبوظش</h2>
+<div class="rules">
+  <div class="rule"><span class="n">1</span><p><b>ملف <span class="en">.pkt</span> رئيسي واحد</b> مع A1، ومحدش يعدل فيه غير شخص واحد في نفس الوقت.</p></div>
+  <div class="rule"><span class="n">2</span><p>Packet Tracer <b>مش بيدمج ملفين</b>. جربوا في ملفات منفصلة، وبعدين الصقوا نفس الكونفيج من فولدر <code>configs/</code> في الملف الرئيسي.</p></div>
+  <div class="rule"><span class="n">3</span><p>سمّوا النسخ كده: <code>SmartCity_v5_A1.pkt</code>، وارفعوا كل نسخة على الـ Drive، <b>ومحدش يمسح نسخة قديمة</b>.</p></div>
+  <div class="rule"><span class="n">4</span><p>أي تغيير في IP أو VLAN يتعمل في <code>generate_configs.py</code> ويتقال في الجروب، عشان الجداول في التقرير تفضل مطابقة.</p></div>
+  <div class="rule"><span class="n">5</span><p><b>كلكم على نفس نسخة Packet Tracer</b> (يفضل <span class="en">8.2.x</span>)، لأن الملف المعمول بنسخة أحدث مش بيفتح على النسخة الأقدم.</p></div>
+  <div class="rule"><span class="n">6</span><p>كل مشكلة وحلها تتكتب في ملف <b>Challenges</b> مشترك، لأنها هتدخل في التقرير في القسم 7.2.</p></div>
+</div>
+
+<div class="page-break"></div>
+<h2 class="section">مين بيتكلم في العرض</h2>
+<table>
+  <thead><tr><th style="width:12%">الشرايح</th><th>الموضوع</th><th style="width:22%">المتكلم</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>العنوان والفريق</td><td class="c"><span class="code">C2</span></td></tr>
+    <tr><td>2 و 3</td><td>المشكلة والأهداف، والمدينة والأفكار المميزة</td><td class="c"><span class="code">C1</span></td></tr>
+    <tr><td>4</td><td>الـ Topology والتصميم الهرمي</td><td class="a"><span class="code">A1</span></td></tr>
+    <tr><td>5</td><td>خطة العناوين والـ VLANs</td><td class="a"><span class="code">A2</span></td></tr>
+    <tr><td>6</td><td>المسارات الاحتياطية والـ Emergency Mesh</td><td class="a"><span class="code">A3</span></td></tr>
+    <tr><td>7</td><td>شبكات الأحياء</td><td class="a"><span class="code">A4</span></td></tr>
+    <tr><td>8</td><td>الـ Routing (OSPF) والـ NAT</td><td class="a"><span class="code">A5</span></td></tr>
+    <tr><td>9</td><td>الخدمات: DHCP و DNS و Mail و Web</td><td class="b"><span class="code">B1</span></td></tr>
+    <tr><td>10</td><td>الأمان والـ Network Guardian</td><td class="b"><span class="code">B2</span></td></tr>
+    <tr><td>11</td><td>الـ Wireless وفحص التغطية</td><td class="b"><span class="code">B3</span></td></tr>
+    <tr><td>12 لـ 14</td><td>ديمو حي: السيناريو 1، ثم 3، ثم 2 أو 5</td><td><span class="b"><span class="code">B3</span></span> تشغيل<br><span class="a"><span class="code">A3</span></span><span class="b"><span class="code">B2</span></span> شرح</td></tr>
+    <tr><td>15</td><td>إزاي حققنا المتطلبات الأربعة للشبكة الموثوقة</td><td class="c"><span class="code">C1</span></td></tr>
+    <tr><td>16</td><td>القيود والتطوير المستقبلي والأسئلة</td><td class="c"><span class="code">C2</span></td></tr>
+  </tbody>
+</table>
+<div class="note">جهزوا فيديو مسجل للديمو كاحتياطي لو Packet Tracer هنج وقت العرض.</div>
+
+<footer class="en">Smart City Resilient Network · CCS311 Computer Network · Team Plan</footer>
+</body>
+</html>
