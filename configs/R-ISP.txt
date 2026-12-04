@@ -1,0 +1,19 @@
+enable
+configure terminal
+hostname R-ISP
+no ip domain-lookup
+enable secret isp
+interface g0/0
+ description To Smart City R-EDGE
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+ exit
+interface g0/1
+ description Internet servers LAN
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+ exit
+! public block used by the city's static NAT (city portal = 203.0.113.10)
+ip route 203.0.113.8 255.255.255.248 203.0.113.1
+end
+write memory

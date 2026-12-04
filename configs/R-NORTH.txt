@@ -1,0 +1,169 @@
+enable
+configure terminal
+hostname R-NORTH
+no ip domain-lookup
+enable secret City@2026
+service password-encryption
+banner motd #Smart City Network - Authorized Access Only. All activity is logged.#
+username admin secret Admin@2026
+ip domain-name smartcity.gov
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+login block-for 120 attempts 3 within 60
+access-list 10 remark --- Only the NOC (Network Guardian) may manage devices ---
+access-list 10 permit 10.10.110.0 0.0.0.255
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 15
+ access-class 10 in
+ transport input ssh
+ login local
+ exit
+service timestamps log datetime msec
+logging host 10.10.100.14
+logging trap informational
+ntp server 10.10.100.14
+snmp-server community CityGuardRO RO
+
+!
+ip access-list standard HOSP-PROTECT
+ remark --- Who may reach a hospital LAN ---
+ permit 10.41.10.0 0.0.0.255
+ permit 10.42.10.0 0.0.0.255
+ permit 10.43.10.0 0.0.0.255
+ permit 10.30.0.0 0.0.255.255
+ permit 10.10.0.0 0.0.255.255
+ deny any log
+ exit
+
+!
+ip access-list extended TRAFFIC-IN
+ remark --- Traffic network isolation ---
+ permit udp any any eq bootps
+ permit ip any 10.20.30.0 0.0.0.255
+ permit ip any 10.41.30.0 0.0.0.255
+ permit ip any 10.42.30.0 0.0.0.255
+ permit ip any 10.43.30.0 0.0.0.255
+ permit ip any 10.10.110.0 0.0.0.255
+ permit udp any host 10.10.100.10 eq domain
+ permit tcp any host 10.10.100.12 eq www
+ permit tcp any host 10.10.100.13 eq smtp
+ permit tcp any host 10.10.100.13 eq pop3
+ deny ip any any log
+ exit
+
+!
+ip access-list extended CCTV-IN
+ remark --- Cameras talk only to the Surveillance Center ---
+ permit udp any any eq bootps
+ permit ip any 10.20.40.0 0.0.0.255
+ permit ip any 10.10.110.0 0.0.0.255
+ permit udp any host 10.10.100.10 eq domain
+ deny ip any any log
+ exit
+
+!
+ip access-list extended WIFI-IN
+ remark --- Public Wi-Fi: Internet + public services only ---
+ permit udp any any eq bootps
+ permit udp any host 10.10.100.10 eq domain
+ permit tcp any host 10.10.100.12 eq www
+ permit tcp any host 10.10.100.13 eq smtp
+ permit tcp any host 10.10.100.13 eq pop3
+ deny ip any 10.0.0.0 0.255.255.255 log
+ deny ip any 172.16.0.0 0.0.255.255 log
+ permit ip any any
+ exit
+
+!
+interface g0/0
+ description Trunk to SW-NORTH
+ no shutdown
+ exit
+
+interface g0/0.10
+ description VLAN 10 HOSPITAL
+ encapsulation dot1Q 10
+ ip address 10.41.10.1 255.255.255.0
+ ip helper-address 10.10.100.11
+ ip access-group HOSP-PROTECT out
+ exit
+
+interface g0/0.30
+ description VLAN 30 TRAFFIC-SIGNALS
+ encapsulation dot1Q 30
+ ip address 10.41.30.1 255.255.255.0
+ ip helper-address 10.10.100.11
+ ip access-group TRAFFIC-IN in
+ exit
+
+interface g0/0.40
+ description VLAN 40 CCTV-CAMERAS
+ encapsulation dot1Q 40
+ ip address 10.41.40.1 255.255.255.0
+ ip helper-address 10.10.100.11
+ ip access-group CCTV-IN in
+ exit
+
+interface g0/0.50
+ description VLAN 50 RESIDENTIAL
+ encapsulation dot1Q 50
+ ip address 10.41.50.1 255.255.255.0
+ ip helper-address 10.10.100.11
+ exit
+
+interface g0/0.60
+ description VLAN 60 PUBLIC-WIFI
+ encapsulation dot1Q 60
+ ip address 10.41.60.1 255.255.255.0
+ ip helper-address 10.10.100.11
+ ip access-group WIFI-IN in
+ exit
+
+interface g0/0.99
+ description VLAN 99 MANAGEMENT
+ encapsulation dot1Q 99 native
+ ip address 10.41.99.1 255.255.255.0
+ exit
+
+interface g0/1
+ description Uplink to CORE1 fa0/4
+ ip address 172.16.1.14 255.255.255.252
+ no shutdown
+ exit
+
+interface g0/2
+ description Uplink to CORE2 fa0/4
+ ip address 172.16.2.14 255.255.255.252
+ no shutdown
+ exit
+
+interface s0/0/0
+ description EMERGENCY-MESH to R-EMS
+ ip address 172.16.3.2 255.255.255.252
+ no shutdown
+ exit
+
+interface s0/0/1
+ description EMERGENCY-MESH to R-EAST
+ ip address 172.16.3.5 255.255.255.252
+ clock rate 128000
+ no shutdown
+ exit
+
+router ospf 1
+ router-id 7.7.7.7
+ passive-interface default
+ no passive-interface g0/1
+ no passive-interface g0/2
+ no passive-interface s0/0/0
+ no passive-interface s0/0/1
+ network 10.0.0.0 0.255.255.255 area 0
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+
+end
+write memory

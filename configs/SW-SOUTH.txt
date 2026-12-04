@@ -1,0 +1,102 @@
+enable
+configure terminal
+hostname SW-SOUTH
+no ip domain-lookup
+enable secret City@2026
+service password-encryption
+banner motd #Smart City Network - Authorized Access Only. All activity is logged.#
+username admin secret Admin@2026
+ip domain-name smartcity.gov
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+login block-for 120 attempts 3 within 60
+access-list 10 remark --- Only the NOC (Network Guardian) may manage devices ---
+access-list 10 permit 10.10.110.0 0.0.0.255
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 15
+ access-class 10 in
+ transport input ssh
+ login local
+ exit
+service timestamps log datetime msec
+logging host 10.10.100.14
+logging trap informational
+ntp server 10.10.100.14
+snmp-server community CityGuardRO RO
+vlan 10
+ name HOSPITAL
+ exit
+vlan 30
+ name TRAFFIC-SIGNALS
+ exit
+vlan 40
+ name CCTV-CAMERAS
+ exit
+vlan 50
+ name RESIDENTIAL
+ exit
+vlan 60
+ name PUBLIC-WIFI
+ exit
+vlan 99
+ name MANAGEMENT
+ exit
+vlan 999
+ name UNUSED-BLACKHOLE
+ exit
+interface g0/1
+ description Trunk to R-SOUTH g0/0
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,30,40,50,60,99
+ exit
+interface range fa0/1 - 4
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ no shutdown
+ exit
+interface range fa0/5 - 7
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ no shutdown
+ exit
+interface range fa0/8 - 10
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ no shutdown
+ exit
+interface range fa0/11 - 15
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ no shutdown
+ exit
+interface range fa0/20 - 21
+ switchport mode access
+ switchport access vlan 60
+ spanning-tree portfast
+ no shutdown
+ exit
+interface range fa0/16 - 19 , fa0/22 - 24 , g0/2
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+interface vlan 99
+ ip address 10.42.99.2 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 10.42.99.1
+end
+write memory

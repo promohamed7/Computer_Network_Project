@@ -1,0 +1,108 @@
+enable
+configure terminal
+hostname R-EMS
+no ip domain-lookup
+enable secret City@2026
+service password-encryption
+banner motd #Smart City Network - Authorized Access Only. All activity is logged.#
+username admin secret Admin@2026
+ip domain-name smartcity.gov
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+login block-for 120 attempts 3 within 60
+access-list 10 remark --- Only the NOC (Network Guardian) may manage devices ---
+access-list 10 permit 10.10.110.0 0.0.0.255
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 15
+ access-class 10 in
+ transport input ssh
+ login local
+ exit
+service timestamps log datetime msec
+logging host 10.10.100.14
+logging trap informational
+ntp server 10.10.100.14
+snmp-server community CityGuardRO RO
+
+!
+interface g0/0
+ description Trunk to SW-EMS
+ no shutdown
+ exit
+
+interface g0/0.20
+ description VLAN 20 AMBULANCE-CENTER
+ encapsulation dot1Q 20
+ ip address 10.30.20.1 255.255.255.0
+ ip helper-address 10.10.100.11
+ exit
+
+interface g0/0.21
+ description VLAN 21 CIVIL-DEFENSE-FIRE
+ encapsulation dot1Q 21
+ ip address 10.30.21.1 255.255.255.0
+ ip helper-address 10.10.100.11
+ exit
+
+interface g0/0.22
+ description VLAN 22 POLICE
+ encapsulation dot1Q 22
+ ip address 10.30.22.1 255.255.255.0
+ ip helper-address 10.10.100.11
+ exit
+
+interface g0/0.23
+ description VLAN 23 AMBULANCE-UNITS-WLAN
+ encapsulation dot1Q 23
+ ip address 10.30.23.1 255.255.255.0
+ ip helper-address 10.10.100.11
+ exit
+
+interface g0/0.99
+ description VLAN 99 MANAGEMENT
+ encapsulation dot1Q 99 native
+ ip address 10.30.99.1 255.255.255.0
+ exit
+
+interface g0/1
+ description Uplink to CORE1 fa0/3
+ ip address 172.16.1.10 255.255.255.252
+ no shutdown
+ exit
+
+interface g0/2
+ description Uplink to CORE2 fa0/3
+ ip address 172.16.2.10 255.255.255.252
+ no shutdown
+ exit
+
+interface s0/0/0
+ description EMERGENCY-MESH to R-NORTH
+ ip address 172.16.3.1 255.255.255.252
+ clock rate 128000
+ no shutdown
+ exit
+
+interface s0/0/1
+ description EMERGENCY-MESH to R-SOUTH
+ ip address 172.16.3.14 255.255.255.252
+ no shutdown
+ exit
+
+router ospf 1
+ router-id 6.6.6.6
+ passive-interface default
+ no passive-interface g0/1
+ no passive-interface g0/2
+ no passive-interface s0/0/0
+ no passive-interface s0/0/1
+ network 10.0.0.0 0.255.255.255 area 0
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+
+end
+write memory

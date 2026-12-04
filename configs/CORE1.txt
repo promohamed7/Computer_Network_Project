@@ -1,0 +1,88 @@
+enable
+configure terminal
+hostname CORE1
+no ip domain-lookup
+enable secret City@2026
+service password-encryption
+banner motd #Smart City Network - Authorized Access Only. All activity is logged.#
+username admin secret Admin@2026
+ip domain-name smartcity.gov
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+login block-for 120 attempts 3 within 60
+access-list 10 remark --- Only the NOC (Network Guardian) may manage devices ---
+access-list 10 permit 10.10.110.0 0.0.0.255
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 15
+ access-class 10 in
+ transport input ssh
+ login local
+ exit
+service timestamps log datetime msec
+logging host 10.10.100.14
+logging trap informational
+ntp server 10.10.100.14
+snmp-server community CityGuardRO RO
+!
+ip routing
+interface g0/1
+ description Core interconnect to CORE2
+ no switchport
+ ip address 172.16.0.1 255.255.255.252
+ no shutdown
+ exit
+interface fa0/1
+ description Link to R-DC
+ no switchport
+ ip address 172.16.1.1 255.255.255.252
+ no shutdown
+ exit
+interface fa0/2
+ description Link to R-GOV
+ no switchport
+ ip address 172.16.1.5 255.255.255.252
+ no shutdown
+ exit
+interface fa0/3
+ description Link to R-EMS
+ no switchport
+ ip address 172.16.1.9 255.255.255.252
+ no shutdown
+ exit
+interface fa0/4
+ description Link to R-NORTH
+ no switchport
+ ip address 172.16.1.13 255.255.255.252
+ no shutdown
+ exit
+interface fa0/5
+ description Link to R-SOUTH
+ no switchport
+ ip address 172.16.1.17 255.255.255.252
+ no shutdown
+ exit
+interface fa0/6
+ description Link to R-EAST
+ no switchport
+ ip address 172.16.1.21 255.255.255.252
+ no shutdown
+ exit
+interface fa0/7
+ description Link to R-EDGE
+ no switchport
+ ip address 172.16.1.25 255.255.255.252
+ no shutdown
+ exit
+interface range fa0/8 - 24 , g0/2
+ shutdown
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 172.16.0.0 0.0.255.255 area 0
+ exit
+end
+write memory
