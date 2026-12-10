@@ -45,6 +45,26 @@ ip access-list extended TRAFFIC-IN
  exit
 
 !
+ip dhcp excluded-address 10.20.70.1 10.20.70.99
+ip dhcp excluded-address 10.20.30.1 10.20.30.99
+ip dhcp excluded-address 10.20.40.1 10.20.40.99
+ip dhcp pool GOV-CITY-ADMIN
+ network 10.20.70.0 255.255.255.0
+ default-router 10.20.70.1
+ dns-server 10.10.100.10
+ exit
+ip dhcp pool GOV-TRAFFIC-CONTROL-CENTER
+ network 10.20.30.0 255.255.255.0
+ default-router 10.20.30.1
+ dns-server 10.10.100.10
+ exit
+ip dhcp pool GOV-SURVEILLANCE-CENTER
+ network 10.20.40.0 255.255.255.0
+ default-router 10.20.40.1
+ dns-server 10.10.100.10
+ exit
+
+!
 interface g0/0
  description Trunk to SW-GOV
  no shutdown
@@ -54,14 +74,12 @@ interface g0/0.70
  description VLAN 70 CITY-ADMIN
  encapsulation dot1Q 70
  ip address 10.20.70.1 255.255.255.0
- ip helper-address 10.10.100.11
  exit
 
 interface g0/0.30
  description VLAN 30 TRAFFIC-CONTROL-CENTER
  encapsulation dot1Q 30
  ip address 10.20.30.1 255.255.255.0
- ip helper-address 10.10.100.11
  ip access-group TRAFFIC-IN in
  exit
 
@@ -69,7 +87,6 @@ interface g0/0.40
  description VLAN 40 SURVEILLANCE-CENTER
  encapsulation dot1Q 40
  ip address 10.20.40.1 255.255.255.0
- ip helper-address 10.10.100.11
  exit
 
 interface g0/0.99

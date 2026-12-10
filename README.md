@@ -30,7 +30,7 @@
 
 ### التقنيات المستخدمة
 
-OSPF · VLANs + Inter-VLAN Routing (Router-on-a-Stick) · DHCP Server + DHCP Relay · DNS · Email (SMTP/POP3) · HTTP · Standard & Extended ACLs · NAT (PAT + Static NAT) · Redundant Links · Multiple Routers · Layer-3 Core · Wireless (WPA2) · SSH · Port Security · Syslog · NTP · SNMP · (QoS في التصميم والتقرير)
+OSPF · VLANs + Inter-VLAN Routing (Router-on-a-Stick) · DHCP (Server + Relay للشمال، وعلى الراوترات لباقي المناطق) · DNS · Email (SMTP/POP3) · HTTP · Standard & Extended ACLs · NAT (PAT + Static NAT) · Redundant Links · Multiple Routers · Layer-3 Core · Wireless (WPA2) · SSH · Port Security · Syslog · NTP · SNMP · (QoS في التصميم والتقرير)
 
 ---
 
@@ -176,10 +176,10 @@ graph TD
 
 ### المرحلة 4 — السيرفرات
 9. اعملوا Static IP لكل سيرفر وظبطوا الخدمات زي ما هو مكتوب في **[docs/01-addressing-and-services.md](docs/01-addressing-and-services.md)**:
-   DHCP pools (لكل VLAN) ← DNS records ← Email accounts ← Web pages ← Syslog & NTP.
+   DHCP pools الشمال (5) ← DNS records ← Email accounts ← Web pages ← Syslog & NTP.
 
 ### المرحلة 5 — الأجهزة الطرفية والـ Wireless
-10. كل الـ PCs: **Desktop ← IP Configuration ← DHCP** (المفروض ياخدوا IP من الـ DHCP Server في الـ Data Center عن طريق الـ Relay).
+10. كل الـ PCs: **Desktop ← IP Configuration ← DHCP** (الشمال بياخد من الـ DHCP Server عن طريق الـ Relay، والباقي من الراوتر بتاع منطقته).
 11. الـ Access Points: **Config ← Port 1** ← SSID وكلمة السر:
     - Public Wi-Fi في كل منطقة: SSID = `CITY-FREE-WIFI` ، WPA2-PSK = `Welcome2City`
     - الإسعاف: SSID = `EMS-UNITS` ، WPA2-PSK = `Ems@Secure2026`
@@ -239,6 +239,7 @@ docs/03-report-structure.md        ← هيكل التقرير + هيكل الع
 docs/04-team-plan.md               ← تقسيم الشغل على الـ 10 (3 فرق: 5 + 3 + 2) + الجدول الزمني
 docs/05-start-here.md              ← ابدأ من هنا: تجهيز الفريق + أول Milestone صغير بالاختبارات
 docs/Team-Plan.pdf                 ← نفس التقسيم في PDF للطباعة/المشاركة (المصدر: docs/pdf-src/team-plan.html)
+docs/Build-Map.pdf                 ← خريطة البناء: كل جهاز وكابل وبورت + خطوات البناء السريع (المصدر: tools/build_map.py)
 configs/*.txt                      ← أوامر CLI جاهزة لكل جهاز
 tools/generate_configs.py          ← سكربت بيطلع الـ configs (عدّل فيه وشغّله)
 ```

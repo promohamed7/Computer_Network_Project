@@ -33,7 +33,7 @@
 
 | الرمز | الاسم | المسؤولية | يكتب في التقرير |
 |---|---|---|---|
-| **B1 (Services)** | ____ | السيرفرات: DHCP (الـ 24 pool)، DNS records، صفحات الويب (Portal + MedRec + Internet)، Mail server، وحسابات الإيميل على الـ PCs. ينفذ **Scenario 1** | 4.10, 5.6, 6.3, Appendix B |
+| **B1 (Services)** | ____ | السيرفرات: DHCP Server للشمال (5 pools) والتأكد من DHCP الراوترات، DNS records، صفحات الويب (Portal + MedRec + Internet)، Mail server، وحسابات الإيميل على الـ PCs. ينفذ **Scenario 1** | 4.10, 5.6, 6.3, Appendix B |
 | **B2 (Security & Guardian)** | ____ | يتأكد إن الـ ACLs الخمسة شغالة صح، و SSH، و Port Security، و Syslog و NTP و SNMP. ينفذ **Scenarios 3, 4, 6** | 3.4, 4.9, 4.12, 5.8, 6.5, 6.6, 6.8 |
 | **B3 (Wireless & Test Lead)** | ____ | الـ APs والموبايلات ووحدات الإسعاف، و **Scenario 7** (Coverage)، ومسؤول جدول الاختبارات كله (Test Plan) وتجميع الـ Screenshots. **Bonus IoT** لو فيه وقت | 4.11, 5.7, 6.1, 6.9, 6.10, Appendix C |
 

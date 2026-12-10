@@ -41,6 +41,14 @@ ip access-list standard MEDDATA-PROTECT
  exit
 
 !
+ip dhcp excluded-address 10.10.110.1 10.10.110.99
+ip dhcp pool DC-NOC-GUARDIAN
+ network 10.10.110.0 255.255.255.0
+ default-router 10.10.110.1
+ dns-server 10.10.100.10
+ exit
+
+!
 interface g0/0
  description Trunk to SW-DC
  no shutdown
@@ -63,7 +71,6 @@ interface g0/0.110
  description VLAN 110 NOC-GUARDIAN
  encapsulation dot1Q 110
  ip address 10.10.110.1 255.255.255.0
- ip helper-address 10.10.100.11
  exit
 
 interface g0/0.99

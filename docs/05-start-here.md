@@ -115,7 +115,7 @@
 | A3 | R-EMS + SW-EMS + يجرب وصلة Serial بين R-EMS و R-NORTH |
 | A4 | يكمل حي الشمال: الكاميرا والإشارة والـ APs |
 | A5 | يعمل الجنوب والشرق (نسخة من الشمال) |
-| B1 | يكمل باقي الـ 24 pool وسيرفر الإيميل والـ MEDREC |
+| B1 | يكمل باقي pools الشمال (3) وسيرفر الإيميل والـ MEDREC |
 | B2 | يجرب ACL وSSH وPort Security على Milestone 1 |
 | B3 | يجرب AP وموبايل على VLAN 60 |
 | C1, C2 | Template التقرير + الفصل 1 و2 + رسمة الـ Topology |

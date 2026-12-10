@@ -29,6 +29,32 @@ ntp server 10.10.100.14
 snmp-server community CityGuardRO RO
 
 !
+ip dhcp excluded-address 10.30.20.1 10.30.20.99
+ip dhcp excluded-address 10.30.21.1 10.30.21.99
+ip dhcp excluded-address 10.30.22.1 10.30.22.99
+ip dhcp excluded-address 10.30.23.1 10.30.23.99
+ip dhcp pool EMS-AMBULANCE-CENTER
+ network 10.30.20.0 255.255.255.0
+ default-router 10.30.20.1
+ dns-server 10.10.100.10
+ exit
+ip dhcp pool EMS-CIVIL-DEFENSE-FIRE
+ network 10.30.21.0 255.255.255.0
+ default-router 10.30.21.1
+ dns-server 10.10.100.10
+ exit
+ip dhcp pool EMS-POLICE
+ network 10.30.22.0 255.255.255.0
+ default-router 10.30.22.1
+ dns-server 10.10.100.10
+ exit
+ip dhcp pool EMS-AMBULANCE-UNITS-WLAN
+ network 10.30.23.0 255.255.255.0
+ default-router 10.30.23.1
+ dns-server 10.10.100.10
+ exit
+
+!
 interface g0/0
  description Trunk to SW-EMS
  no shutdown
@@ -38,28 +64,24 @@ interface g0/0.20
  description VLAN 20 AMBULANCE-CENTER
  encapsulation dot1Q 20
  ip address 10.30.20.1 255.255.255.0
- ip helper-address 10.10.100.11
  exit
 
 interface g0/0.21
  description VLAN 21 CIVIL-DEFENSE-FIRE
  encapsulation dot1Q 21
  ip address 10.30.21.1 255.255.255.0
- ip helper-address 10.10.100.11
  exit
 
 interface g0/0.22
  description VLAN 22 POLICE
  encapsulation dot1Q 22
  ip address 10.30.22.1 255.255.255.0
- ip helper-address 10.10.100.11
  exit
 
 interface g0/0.23
  description VLAN 23 AMBULANCE-UNITS-WLAN
  encapsulation dot1Q 23
  ip address 10.30.23.1 255.255.255.0
- ip helper-address 10.10.100.11
  exit
 
 interface g0/0.99

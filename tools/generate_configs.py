@@ -16,6 +16,9 @@ MAIL_SERVER = "10.10.100.13"
 SYSLOG_NTP = "10.10.100.14"
 NOC_NET = ("10.10.110.0", "0.0.0.255")
 
+RELAY_SITES = {"R-NORTH"}  # sites served by the central DHCP server through ip helper-address
+POOL_PREFIX = {"R-DC": "DC", "R-GOV": "GOV", "R-EMS": "EMS", "R-SOUTH": "S", "R-EAST": "E"}
+
 ENABLE_SECRET = "City@2026"
 CONSOLE_PASS = "cisco"
 ADMIN_USER, ADMIN_PASS = "admin", "Admin@2026"
@@ -197,12 +200,24 @@ def gen_site_router(name, site):
     for a in used_acls:
         lines.append("!\n" + acl_text(a) + "\n exit\n")
 
+    # DHCP: North uses the central DHCP server (relay, as in the DHCP lab);
+    # every other site runs its own DHCP pools on the router (survives core failure).
+    if name not in RELAY_SITES:
+        d = "!\n"
+        for vid, vname, _, _, dhcp in site["vlans"]:
+            if dhcp:
+                d += f"ip dhcp excluded-address 10.{z}.{vid}.1 10.{z}.{vid}.99\n"
+        for vid, vname, _, _, dhcp in site["vlans"]:
+            if dhcp:
+                d += (f"ip dhcp pool {POOL_PREFIX[name]}-{vname}\n network 10.{z}.{vid}.0 255.255.255.0\n"
+                      f" default-router 10.{z}.{vid}.1\n dns-server {DNS_SERVER}\n exit\n")
+        lines.append(d)
     lines.append(f"!\ninterface g0/0\n description Trunk to SW-{name[2:]}\n no shutdown\n exit\n")
     for vid, vname, acl_in, acl_out, dhcp in site["vlans"]:
         s = f"interface g0/0.{vid}\n description VLAN {vid} {vname}\n"
         s += f" encapsulation dot1Q {vid}{' native' if vid == 99 else ''}\n"
         s += f" ip address 10.{z}.{vid}.1 255.255.255.0\n"
-        if dhcp:
+        if dhcp and name in RELAY_SITES:
             s += f" ip helper-address {DHCP_SERVER}\n"
         if acl_in:
             s += f" ip access-group {acl_in} in\n"
